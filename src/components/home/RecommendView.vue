@@ -1,7 +1,7 @@
 <script setup lang="ts">
   import { ref } from 'vue';
 
-  const hoveredIndex = ref<number | null>(null)
+  // const hoveredIndex = ref<number | null>(null)
 
   interface Card {
     title: string;
@@ -53,15 +53,20 @@
       <!-- Cards -->
       <div>
         <ul class="list-none flex gap-6">
-          <li v-for="(card, index) in cardsInfo" :key="card.title" @mouseenter="hoveredIndex = index"  @mouseleave="hoveredIndex = null" class="group relative h-[600px] overflow-hidden rounded-3xl transition-all duration-500 ease-out":class="hoveredIndex === index ? 'lg:w-[416px] lg:min-w-[416px]' : 'lg:w-full lg:min-w-0'">
+          <li v-for="card in cardsInfo" :key="card.title" class="card group relative h-[600px] overflow-hidden rounded-3xl transition-all duration-500 ease-out">
             <!-- 背景圖 -->
             <div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110" :style="{ backgroundImage: `url(${card.imgUrl})` }"></div>
             <!-- 黑色漸層遮罩 + 文字 -->
             <div class="relative h-full p-8 flex flex-col justify-end">
-              <div class="text-white transform-gpu transition-all duration-800 ease-out translate-y-2">
+              <div class="text-white transform-gpu transition-all duration-800 ease-out translate-y-2 group-hover:mb-6">
                 <h3 class="mb-3 text-[40px] leading-tight drop-shadow-2xl">{{ card.title }}</h3>
                 <p class="drop-shadow-lg">{{ card.description }}</p>
               </div>
+              <!--  -->
+              <a href="javascript:;" class="bookButton flex items-center px-5 py-4 font-bold leading-normal justify-between bg-white rounded-[100px] hover:bg-primary-100 hover:text-white transition-all duration-300">
+                <span>訂購行程</span>
+                <span class="flex justify-center items-center w-8 h-8"><svg class="" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" data-v-94270877=""><g clip-path="url(#clip0_187_42521)" data-v-94270877=""><path d="M12 4L10.59 5.41L16.17 11H4V13H16.17L10.59 18.59L12 20L20 12L12 4Z" fill="currentColor" data-v-94270877=""></path></g><defs data-v-94270877=""><clipPath id="clip0_187_42521" data-v-94270877=""><rect width="24" height="24" fill="currentColor" data-v-94270877=""></rect></clipPath></defs></svg></span>
+              </a>
             </div>
           </li>
         </ul>
@@ -70,9 +75,25 @@
   </div>
 </template>
 
-<style scoped>
+<style scoped lang="scss">
   .card {
-    max-width: 416px;
-    width: auto;
+    flex: 1;
+    
+    .bookButton {
+      opacity: 0;
+      height: 0;
+      transform: translateY(100px);
+      transition: opacity .35s ease-in-out, transform .35s ease-in-out, height 1s ease;
+    }
+
+    &:hover {
+      flex: 0 1 416px;
+
+      .bookButton {
+        opacity: 1;
+        height: auto;
+        transform: translateY(0);
+      }
+    }
   }
 </style>

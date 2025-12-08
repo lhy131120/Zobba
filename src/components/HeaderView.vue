@@ -27,5 +27,8 @@
 </template>
 
 <style scoped>
-  
+  header {
+    background-color: #D5D5DD;
+    backdrop-filter: blur(40px);
+  }
 </style>
